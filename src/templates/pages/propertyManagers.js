@@ -123,7 +123,7 @@ module.exports = function propertyManagers() {
     <div class="container">
       <div class="section-head center">
         <span class="eyebrow">Where we work</span>
-        <h2 id="pm-cities-h">Turnovers &amp; rehabs across the Heights</h2>
+        <h2 id="pm-cities-h">Turnovers &amp; rehabs across Greater Cleveland</h2>
       </div>
       <div class="nearby-links">${cityLinks}</div>
     </div>

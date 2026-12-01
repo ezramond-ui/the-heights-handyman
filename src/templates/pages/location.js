@@ -4,72 +4,55 @@ const { locations } = require('../../data/locations');
 const { categories } = require('../../data/services');
 
 // Intro phrasings, chosen by index, so pages don't share identical sentence
-// structure even though every page also has unique local detail. Keep this
-// list at least as long as the location list so wording doesn't repeat.
+// structure even though every page also has unique local detail.
+// Copy is about rental turnovers and property rehabs; it deliberately avoids
+// promising crew size, turnaround times, or full gut-rehab capability.
 const introTemplates = [
   (l) =>
-    `Need a handyman in ${l.name}? ${site.name} handles repairs, small renovations, and point of sale inspection violations across ${l.name}, ${l.county} County — done right, done clean, done on time.`,
+    `Rental turnovers and property rehabs in ${l.name}, ${l.county} County. ${site.name} gets units ready for the next tenant and renovates properties between tenants or before sale.`,
   (l) =>
-    `${l.name} is ${l.character} We keep those homes in great shape with skilled, code-compliant handyman work — and we fix the exact items city inspectors flag before a sale.`,
+    `${l.name} is ${l.character} We help landlords, investors, and property managers there turn vacant units and rehab properties, scoped as one project.`,
   (l) =>
-    `${l.name} homeowners call ${site.name} for reliable repairs and fast point of sale violation corrections. One local pro for electrical, drywall, paint, tile, masonry, carpentry, and flooring.`,
+    `Own or manage rentals in ${l.name}? We handle the paint, drywall, flooring, repairs, and punch list that get a unit back on the market.`,
   (l) =>
-    `Bringing dependable handyman service and point of sale repair to ${l.name}, Ohio. From a quick fix to a small renovation — or a failed city inspection — we get it done and keep your home clean.`,
+    `Turnovers and rehabs for ${l.name} rental properties: painting, flooring, drywall, repairs, and finishing work, focused on the whole project rather than one repair at a time.`,
   (l) =>
-    `Looking for a trusted handyman near ${l.name}? We repair, refinish, and renovate ${l.county} County homes — and we clear point of sale inspection violations before they cost you a closing date.`,
+    `From a vacant unit between tenants to a rehab before a sale, ${site.name} works with ${l.name} landlords, investors, and property managers on the full scope.`,
   (l) =>
-    `From the small stuff to the whole punch list, ${site.name} is the ${l.name} handyman homeowners call back. Licensed, insured, bonded — and fast on point of sale violation repairs.`,
+    `${l.name} rental owners call ${site.name} when a unit needs to be turned or a property needs work before it can be rented or listed.`,
   (l) =>
-    `Serving ${l.name}, Ohio with honest handyman work and same-week scheduling on most repairs. Electrical, drywall, paint, tile, masonry, carpentry, flooring — plus point of sale inspection fixes.`,
+    `Make-readies and rehabs in ${l.name}, Ohio. Send us the address, the timing, and what needs doing, and we will put together an itemized scope.`,
   (l) =>
-    `Your neighbors in ${l.name} trust ${site.name} for repairs that hold up and a site left spotless. Selling? We correct point of sale violations quickly so your closing stays on track.`,
-  (l) =>
-    `Handyman service in ${l.name}, ${l.county} County — one local pro for the repairs, upgrades, and inspection corrections that keep a home safe, sellable, and looking sharp.`,
-  (l) =>
-    `${site.name} works throughout ${l.name} on everything from a stuck door to a full room refresh — and on the point of sale violation reports that stand between sellers and the closing table.`,
-  (l) =>
-    `Whether it's a repair you've put off or a violation list from the city, ${l.name} homeowners get the same thing from us: straight answers, a free estimate, and work done right the first time.`,
-];
-
-// Non-POS variants for cities without a point-of-sale inspection program.
-const introTemplatesNoPos = [
-  (l) =>
-    `Need a handyman in ${l.name}? ${site.name} handles repairs, small renovations, and the whole to-do list across ${l.name}, ${l.county} County — done right, done clean, done on time.`,
-  (l) =>
-    `${l.name} is ${l.character} We keep those homes in great shape with skilled, code-compliant handyman work, from a single fix to a small renovation.`,
-  (l) =>
-    `${l.name} homeowners call ${site.name} for reliable repairs they don't have to think about twice. One local pro for electrical, drywall, paint, tile, masonry, carpentry, and flooring.`,
-  (l) =>
-    `Bringing dependable handyman service to ${l.name}, Ohio. From a quick fix to a small renovation, we get it done on schedule and leave your home cleaner than we found it.`,
+    `Rental turnovers and property rehabs across ${l.name} and ${l.county} County, for owners with one rental or a whole portfolio.`,
 ];
 
 function locationFaq(l) {
   const faqs = [
     {
-      q: `Do you offer handyman services in ${l.name}?`,
-      a: `Yes — ${l.name} is part of our core service area. We handle electrical, drywall, painting, tile, masonry, carpentry, flooring, and general repairs and small renovations throughout ${l.name} and ${l.county} County.`,
+      q: `Do you do rental turnovers and property rehabs in ${l.name}?`,
+      a: `Yes. ${l.name} is part of our service area. We handle make-readies between tenants and rehab work such as painting, flooring, drywall, tile, carpentry, and punch lists for landlords, investors, and property managers in ${l.name} and ${l.county} County.`,
     },
   ];
 
   if (l.pos !== false) {
     faqs.push({
-      q: `Can you fix point of sale (POS) inspection violations in ${l.name}?`,
-      a: `Absolutely. ${l.name} requires a point of sale inspection before a home sells, and we specialize in correcting the violations on that report — fast — so you can pass re-inspection and get to closing on time.`,
+      q: `Do you handle inspection repairs in ${l.name}?`,
+      a: `Yes. If a ${l.name} rental or sale inspection flags items, send us the report and we can fold those repairs into the turnover or rehab scope.`,
     });
   }
 
   faqs.push(
     {
       q: `Are you licensed, insured, and bonded?`,
-      a: `Yes. ${site.name} is licensed, insured, and bonded. We treat every ${l.name} home with care and leave each space cleaner than we found it.`,
+      a: `Yes. ${site.name} is licensed, insured, and bonded.`,
     },
     {
-      q: `How much does a repair in ${l.name} cost?`,
-      a: `Every estimate is free and honest. Pricing depends on the scope of the work — call or text us at ${site.phone}, or send a photo of the job, and we’ll get you a fast quote.`,
+      q: `How do you price a turnover or rehab in ${l.name}?`,
+      a: `Every estimate is free. Pricing depends on the scope, so send the address, photos or a walkthrough, and what needs doing, and we will give you an itemized estimate. Call or text ${site.phone}.`,
     },
     {
-      q: `How soon can you get to a job in ${l.name}?`,
-      a: `${l.name} is minutes from our home base in ${site.address.locality}, so most repairs are scheduled within the same week — and urgent inspection work sooner. Call or text ${site.phone} and we’ll tell you exactly when we can be there.`,
+      q: `How long does a turnover or rehab take?`,
+      a: `It depends on the scope. Send us the move-out or listing date and what needs doing, and we will give you a realistic timeline up front.`,
     }
   );
 
@@ -79,9 +62,7 @@ function locationFaq(l) {
 function renderLocation(l, index) {
   const slug = l.slug;
   const path = `/areas/${slug}`;
-  const hasPos = l.pos !== false;
-  const templates = hasPos ? introTemplates : introTemplatesNoPos;
-  const intro = templates[index % templates.length](l);
+  const intro = introTemplates[index % introTemplates.length](l);
   const nearby = l.nearby || [];
 
   // Match nearby names to real location pages for internal linking.
@@ -117,17 +98,11 @@ function renderLocation(l, index) {
     C.jsonLdScript({
       '@context': 'https://schema.org',
       '@type': 'Service',
-      serviceType: hasPos
-        ? 'Handyman services and point of sale violation repair'
-        : 'Handyman services',
-      name: hasPos
-        ? `Handyman & POS Violation Repair in ${l.name}, OH`
-        : `Handyman Services in ${l.name}, OH`,
+      serviceType: 'Rental property turnovers and property rehabs',
+      name: `Rental Turnovers & Property Rehabs in ${l.name}, OH`,
       provider: { '@id': site.url + '/#business' },
       areaServed: { '@type': 'City', name: `${l.name}, OH` },
-      description: hasPos
-        ? `Handyman repairs, small renovations, and point of sale inspection violation corrections in ${l.name}, ${l.county} County, Ohio.`
-        : `Handyman repairs and small renovations in ${l.name}, ${l.county} County, Ohio.`,
+      description: `Rental turnovers and property rehabs for landlords, investors, and property managers in ${l.name}, ${l.county} County, Ohio.`,
     }) +
     C.jsonLdScript({
       '@context': 'https://schema.org',
@@ -160,12 +135,12 @@ function renderLocation(l, index) {
   ${C.breadcrumbTrail(crumbs)}
   <section class="page-hero loc-hero">
     <div class="container">
-      <span class="eyebrow">${C.icon('pin', 'icon icon-sm')} ${hasPos ? 'Handyman &amp; POS repair' : 'Handyman services'} · ${esc(l.name)}, OH</span>
-      <h1>${hasPos ? `Handyman &amp; POS Violation Repair in ${esc(l.name)}, Ohio` : `Handyman Services in ${esc(l.name)}, Ohio`}</h1>
+      <span class="eyebrow">${C.icon('pin', 'icon icon-sm')} Turnovers &amp; rehabs · ${esc(l.name)}, OH</span>
+      <h1>Rental Turnovers &amp; Property Rehabs in ${esc(l.name)}, Ohio</h1>
       <p class="lead">${esc(intro)}</p>
       <div class="hero-actions">
         ${C.callButton()}
-        <a class="btn btn-outline btn-lg" href="/contact?city=${encodeURIComponent(l.name)}">Get a free ${esc(l.name)} estimate</a>
+        <a class="btn btn-outline btn-lg" href="/contact?city=${encodeURIComponent(l.name)}">Request a ${esc(l.name)} estimate</a>
       </div>
     </div>
   </section>
@@ -174,30 +149,24 @@ function renderLocation(l, index) {
 
   <section class="section">
     <div class="container prose-wide loc-body">
-      <h2>Your handyman in ${esc(l.name)}</h2>
-      <p>${esc(l.name)} is ${esc(l.character)} The homes here — ${esc(l.homes)} That’s exactly the kind of work we do best: skilled, code-compliant repairs, done clean and on time. From a single fix to a small renovation, one local pro handles the whole list.</p>
+      <h2>Turnovers and rehabs in ${esc(l.name)}</h2>
+      <p>${esc(l.name)} is ${esc(l.character)} The housing stock here is ${esc(l.homes)} Between tenants or before a sale, we scope that work as one project, so the unit is finished as a whole rather than one repair at a time.</p>
+      <p>See how we handle <a href="/rental-turnovers">rental turnovers</a>, or our <a href="/property-managers">services for property managers</a>.</p>
 
-      ${
-        hasPos
-          ? `<h2>Point of sale violation repair in ${esc(l.name)}</h2>
-      <p>Selling in ${esc(l.name)}? The city’s point of sale inspection has to pass before you close. Send us your violation report and we’ll correct the flagged items — electrical, drywall, paint, carpentry, and masonry — fast enough to keep your closing date. <a href="/pos-violations">Learn more about POS violation repair →</a></p>`
-          : ''
-      }
-
-      <h2>Handyman services we offer in ${esc(l.name)}</h2>
+      <h2>Work we handle in ${esc(l.name)} turns and rehabs</h2>
       <ul class="loc-services">${svcItems}</ul>
     </div>
   </section>
 
   <section class="section section-soft">
-    <div class="container">${C.estimateCta({ heading: `Get a free estimate in ${l.name}`, sub: `Call or text us at ${site.phone} — send a photo of the job for a fast quote.` })}</div>
+    <div class="container">${C.estimateCta({ heading: `Turning a unit or rehabbing a property in ${l.name}?`, sub: `Call or text us at ${site.phone}, or send the address and what needs doing.` })}</div>
   </section>
 
   <section class="section" aria-labelledby="faq-h">
     <div class="container prose-wide">
       <div class="section-head">
         <span class="eyebrow">Questions from ${esc(l.name)}</span>
-        <h2 id="faq-h">${hasPos ? 'Handyman &amp; POS FAQs' : 'Handyman FAQs'} for ${esc(l.name)}, OH</h2>
+        <h2 id="faq-h">Turnover &amp; rehab FAQs for ${esc(l.name)}, OH</h2>
       </div>
       <div class="faq-list">${faqHtml}</div>
     </div>
@@ -216,20 +185,16 @@ function renderLocation(l, index) {
   }
 
   ${C.ctaBand(
-    `Need a hand in ${l.name}?`,
-    `Get a free, honest estimate for your ${l.name} home — repairs, renovations, or a failed inspection. Call or text us.`
+    `Have a ${l.name} property to turn or rehab?`,
+    `Send the address and the timing, or call or text us, and we’ll take it from there.`
   )}
   `;
 
   return {
     path: `areas/${slug}.html`,
     html: layout({
-      title: hasPos
-        ? `Handyman & POS Violation Repair in ${l.name}, OH | ${site.name}`
-        : `Handyman Services in ${l.name}, OH | ${site.name}`,
-      description: hasPos
-        ? `Handyman services, small renovations & point of sale inspection violation repair in ${l.name}, ${l.county} County, OH. Licensed, insured & bonded. Call or text us for a free ${l.name} estimate.`
-        : `Handyman services, repairs & small renovations in ${l.name}, ${l.county} County, OH. Licensed, insured & bonded. Call or text us for a free ${l.name} estimate.`,
+      title: `Rental Turnovers & Property Rehabs in ${l.name}, OH | ${site.name}`,
+      description: `Rental turnovers and property rehabs in ${l.name}, ${l.county} County, OH, for landlords, investors and property managers. Painting, flooring, drywall, repairs and punch lists.`,
       path,
       body,
       jsonLd,

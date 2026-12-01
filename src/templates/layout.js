@@ -163,7 +163,7 @@ function layout({ title, description, path, body, jsonLd = '', bodyClass = '', o
   <meta property="og:image" content="${og}">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="${esc(site.name)}: rental turnovers and property rehabs across the Heights">
+  <meta property="og:image:alt" content="${esc(site.name)}: rental turnovers and property rehabs across Greater Cleveland">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="${esc(title)}">
   <meta name="twitter:description" content="${esc(description)}">

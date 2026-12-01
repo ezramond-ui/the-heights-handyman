@@ -39,7 +39,7 @@ module.exports = {
     latitude: 41.51,
     longitude: -81.57,
   },
-  serviceAreaLabel: 'the Heights',
+  serviceAreaLabel: 'Greater Cleveland',
   // The four communities we serve, in copy order.
   serviceCities: ['South Euclid', 'University Heights', 'Cleveland Heights', 'Beachwood'],
 

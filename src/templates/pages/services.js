@@ -26,7 +26,7 @@ module.exports = function services() {
       <div class="services-hero-copy">
         <span class="eyebrow">Services</span>
         <h1>The Trades Behind Every Turnover &amp; Rehab</h1>
-        <p class="lead">Painting, flooring, drywall, carpentry, and finishing work for landlords, investors, and property managers across the Heights, scoped as part of a rental turnover or property rehab.</p>
+        <p class="lead">Painting, flooring, drywall, carpentry, and finishing work for landlords, investors, and property managers across Greater Cleveland, scoped as part of a rental turnover or property rehab.</p>
         <div class="hero-actions">
           <a class="btn btn-accent btn-lg" href="${site.primaryCta.href}">${esc(site.primaryCta.label)}</a>
           ${C.callButton()}

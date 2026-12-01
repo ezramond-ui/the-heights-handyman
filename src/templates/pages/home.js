@@ -43,7 +43,7 @@ module.exports = function home() {
     <div class="container hero-inner">
       <div class="hero-copy">
         <span class="eyebrow">${esc(site.name)} · ${esc(cities)}</span>
-        <h1>Rental Turnovers &amp; Property Rehabs Across the Heights</h1>
+        <h1>Rental Turnovers &amp; Property Rehabs Across Greater Cleveland</h1>
         <p class="hero-slogan">Done right. <span class="accent-text">Done clean. Done on time.</span></p>
         <p class="lead">${esc(site.name)} helps landlords, investors and property managers get rental units ready for the next tenant and renovate properties between tenants or before sale. Painting, flooring, drywall, repairs and finishing work, focused on the whole project.</p>
         <div class="hero-actions">
@@ -82,10 +82,6 @@ module.exports = function home() {
       <div class="center mt-lg"><a class="btn btn-outline" href="/services">See all services</a></div>
     </div>
   </section>
-
-  ${R.byTopic('rental') ? `<section class="section section-soft" aria-label="Customer review">
-    <div class="container prose-wide">${C.reviewQuote(R.byTopic('rental'))}</div>
-  </section>` : ''}
 
   ${C.differentiator()}
 

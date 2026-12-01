@@ -1,7 +1,6 @@
 const { layout, site, esc } = require('../layout');
 const C = require('../components');
 const { locations } = require('../../data/locations');
-const R = require('../../data/reviews');
 
 /**
  * Rental property turnovers / make-readies page.
@@ -23,7 +22,7 @@ module.exports = function rentalTurnovers() {
     {
       icon: 'panel',
       title: 'Duplexes & doubles',
-      text: 'Up-and-down and side-by-side doubles are all over the Heights. We turn one unit while the other stays occupied, quietly and cleanly.',
+      text: 'Up-and-down and side-by-side doubles are common across Cleveland’s east side. We turn one unit while the other stays occupied, quietly and cleanly.',
     },
     {
       icon: 'tile',
@@ -195,7 +194,6 @@ module.exports = function rentalTurnovers() {
         <h2 id="rt-faq-h">Common questions from landlords</h2>
       </div>
       <div class="faq-list">${faqHtml}</div>
-      ${R.byTopic('rental') ? `<div class="mt-lg">${C.reviewQuote(R.byTopic('rental'))}</div>` : ''}
       <p class="mt-lg">Managing several properties? See our <a href="/property-managers">property manager services</a> for turns and rehabs across a portfolio.</p>
     </div>
   </section>
