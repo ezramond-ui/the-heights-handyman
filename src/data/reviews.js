@@ -129,6 +129,9 @@ const reviews = [
     author: 'AllPro Home Solutions',
     rating: 5,
     date: 'August 2026',
+    // Tagged because the review itself mentions a tenant. Topic tags only
+    // choose where a review is featured; they never change its text.
+    topics: ['rental'],
     text:
       `Ezra did an outstanding job. He came on time and was patience enough to explain to tenant. I will hire him again for future jobs.`,
   },

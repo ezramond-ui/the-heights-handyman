@@ -15,12 +15,14 @@ const esc = (s = '') =>
 // Clean URLs (no .html) — matches Vercel's `cleanUrls: true` so links,
 // canonicals, and the sitemap all agree on one URL per page.
 // Reviews only appears once we have real reviews to show (see data/reviews.js).
+// The POS page (/pos-violations) is intentionally not in the nav or the
+// footer's Explore list any more; it still builds and stays in the sitemap
+// so old links keep working. Service Areas moved to the footer to make room.
 const NAV = [
   { label: 'Home', href: '/' },
-  { label: 'Services', href: '/services' },
-  { label: 'POS Violations', href: '/pos-violations' },
   { label: 'Rental Turnovers', href: '/rental-turnovers' },
-  { label: 'Service Areas', href: '/service-areas' },
+  { label: 'Property Managers', href: '/property-managers' },
+  { label: 'Services', href: '/services' },
   ...(reviewData.enabled ? [{ label: 'Reviews', href: '/reviews' }] : []),
   { label: 'Contact', href: '/contact' },
 ];
@@ -50,7 +52,7 @@ function header(activePath) {
     </button>
     <nav class="primary-nav" id="primary-nav" aria-label="Primary">
       <ul>${links}</ul>
-      <a class="btn btn-accent nav-cta" href="${site.primaryCta.href}">${site.primaryCta.label}</a>
+      <a class="btn btn-accent nav-cta" href="${site.primaryCta.href}">${site.primaryCta.shortLabel}</a>
     </nav>
   </div>
 </header>`;
@@ -71,19 +73,18 @@ function footer() {
     <div class="footer-brand">
       <span class="brand-name">${esc(site.name)}</span>
       <p class="footer-tag">${esc(site.tagline)}</p>
-      <p class="footer-blurb">Handyman services, small renovations, and point-of-sale inspection violation repair across ${esc(areaPhrase)} in ${esc(site.address.regionName)}.</p>
+      <p class="footer-blurb">Rental turnovers and property rehabs for landlords, investors and property managers across ${esc(areaPhrase)} in ${esc(site.address.regionName)}.</p>
       <p class="footer-trust">Licensed · Insured · Bonded</p>
     </div>
     <nav class="footer-col" aria-label="Site">
       <h2>Explore</h2>
       <ul>
         <li><a href="/">Home</a></li>
-        <li><a href="/services">Services</a></li>
-        <li><a href="/pos-violations">POS Violations</a></li>
         <li><a href="/rental-turnovers">Rental Turnovers</a></li>
         <li><a href="/property-managers">Property Managers</a></li>
-        <li><a href="/service-areas">Service Areas</a></li>
+        <li><a href="/services">Services</a></li>
         ${reviewData.enabled ? '<li><a href="/reviews">Reviews</a></li>' : ''}
+        <li><a href="/service-areas">Service Areas</a></li>
         <li><a href="/contact">Contact</a></li>
       </ul>
     </nav>
@@ -119,7 +120,7 @@ function mobileBar() {
     '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2 4.2 2 2 0 0 1 4 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.4 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.8 2Z"/></svg>';
   return `<div class="mobile-bar" aria-label="Quick actions">
     <a class="mobile-bar-call" href="tel:${site.phoneHref}">${phoneIcon}<span>Call</span></a>
-    <a class="btn btn-accent mobile-bar-cta" href="${site.primaryCta.href}">${site.primaryCta.label}</a>
+    <a class="btn btn-accent mobile-bar-cta" href="${site.primaryCta.href}">${site.primaryCta.shortLabel}</a>
   </div>`;
 }
 
@@ -162,7 +163,7 @@ function layout({ title, description, path, body, jsonLd = '', bodyClass = '', o
   <meta property="og:image" content="${og}">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="${esc(site.name)} — ${esc(site.tagline)}">
+  <meta property="og:image:alt" content="${esc(site.name)}: rental turnovers and property rehabs across the Heights">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="${esc(title)}">
   <meta name="twitter:description" content="${esc(description)}">

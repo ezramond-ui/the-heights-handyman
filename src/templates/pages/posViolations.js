@@ -3,6 +3,11 @@ const C = require('../components');
 const { locations } = require('../../data/locations');
 const R = require('../../data/reviews');
 
+// This page is no longer promoted in the nav, footer or homepage, but stays
+// live (and in the sitemap) for existing links. It keeps its original CTA
+// wording rather than the sitewide turnover/rehab label.
+const POS_CTA = 'Get a Free Estimate';
+
 module.exports = function posViolations() {
   const crumbs = [
     { name: 'Home', path: '/' },
@@ -92,7 +97,7 @@ module.exports = function posViolations() {
       <p class="lead">Failed your city inspection? We’ll get you to closing — <strong>fast</strong>. ${esc(site.name)} repairs the exact point of sale violations inspectors flag across the Heights, so your home sale stays on schedule.</p>
       <div class="hero-actions">
         ${C.callButton()}
-        <a class="btn btn-outline btn-lg" href="${site.primaryCta.href}">${esc(site.primaryCta.label)}</a>
+        <a class="btn btn-outline btn-lg" href="${site.primaryCta.href}">${esc(POS_CTA)}</a>
       </div>
       ${C.ctaNote()}
     </div>
@@ -121,7 +126,7 @@ module.exports = function posViolations() {
 
       ${C.reviewQuote(R.byTopic('pos'))}
 
-      <div class="mt-lg">${C.estimateCta({ sub: 'Send us a photo of your violation report for a fast, free estimate.' })}</div>
+      <div class="mt-lg">${C.estimateCta({ sub: 'Send us a photo of your violation report for a fast, free estimate.', label: POS_CTA })}</div>
     </div>
   </section>
 
@@ -145,7 +150,7 @@ module.exports = function posViolations() {
     </div>
   </section>
 
-  ${C.ctaBand('On a closing deadline?', 'Call or text us with your inspection report and we’ll get your point of sale violations fixed — fast.')}
+  ${C.ctaBand('On a closing deadline?', 'Call or text us with your inspection report and we’ll get your point of sale violations fixed — fast.', { label: POS_CTA })}
   `;
 
   return {

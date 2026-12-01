@@ -54,6 +54,12 @@ function callButton({ variant = 'accent' } = {}) {
   return `<a class="${cls}" href="tel:${site.phoneHref}">${icon('phone', 'icon icon-sm')} Call or text us</a>`;
 }
 
+// Small "or text us" link for phones. The call buttons are tel: links, which
+// only ever dial; this opens the messaging app with the same number.
+function textLink(cls = 'text-link') {
+  return `<a class="${cls}" href="sms:${site.smsHref}">Prefer to text? ${esc(site.phone)}</a>`;
+}
+
 // SMS opt-in disclosure shown directly beneath any form that collects a
 // phone number. Carriers / A2P 10DLC campaign review expect this consent
 // language, with links to both legal pages, at the point of collection -
@@ -77,12 +83,12 @@ function smsConsentField(idPrefix = 'sms') {
 }
 
 // A repeated "Get a Free Estimate" + call block. Used across pages.
-function estimateCta({ heading, sub, center = true } = {}) {
+function estimateCta({ heading, sub, center = true, label = site.primaryCta.label } = {}) {
   return `<div class="estimate-cta${center ? ' center' : ''}">
     ${heading ? `<h2 class="estimate-cta-h">${esc(heading)}</h2>` : ''}
     ${sub ? `<p class="estimate-cta-sub">${esc(sub)}</p>` : ''}
     <div class="cta-actions${center ? ' cta-actions-center' : ''}">
-      <a class="btn btn-accent btn-lg" href="/contact">${esc(site.primaryCta.label)}</a>
+      <a class="btn btn-accent btn-lg" href="/contact">${esc(label)}</a>
       ${callButton()}
     </div>
     ${ctaNote()}
@@ -90,7 +96,7 @@ function estimateCta({ heading, sub, center = true } = {}) {
 }
 
 // Final call-to-action band (navy).
-function ctaBand(heading, sub) {
+function ctaBand(heading, sub, { label = site.primaryCta.label } = {}) {
   return `<section class="cta-band" aria-labelledby="cta-h">
     <div class="container cta-inner">
       <div>
@@ -98,7 +104,7 @@ function ctaBand(heading, sub) {
         <p>${esc(sub)}</p>
       </div>
       <div class="cta-actions">
-        <a class="btn btn-accent btn-lg" href="/contact">${esc(site.primaryCta.label)}</a>
+        <a class="btn btn-accent btn-lg" href="/contact">${esc(label)}</a>
         ${callButton({ variant: 'ghost' })}
         <p class="cta-note cta-note-band">${esc(site.ctaNote)}</p>
       </div>
@@ -138,8 +144,9 @@ function serviceDetail() {
 
 /* ─────────────────── Point-of-Sale violation banner ───────────────── */
 
-// Prominent navy banner — the site's primary SEO focus. Matches the flyer's
-// navy treatment. Used on the homepage and reused elsewhere.
+// Navy POS banner. No longer used on the homepage (the site now leads with
+// rental turnovers and rehabs); kept for the standalone /pos-violations page
+// and any future reuse.
 function posBanner() {
   return `<section class="pos-banner" aria-labelledby="pos-banner-h">
     <div class="container pos-banner-inner">
@@ -160,14 +167,67 @@ function posBanner() {
   </section>`;
 }
 
+/* ─────────────────── Turnover + rehab project section ─────────────── */
+
+// Navy band that replaced the POS banner on the homepage. Same visual
+// treatment (pos-banner classes) so the design system is unchanged.
+// Copy deliberately avoids promising crew size, turnaround times, single
+// invoices, or full gut-rehab capability (none of those are confirmed).
+function projectsBanner() {
+  return `<section class="pos-banner" aria-labelledby="projects-h">
+    <div class="container pos-banner-inner">
+      <div class="pos-banner-copy">
+        <span class="eyebrow">Turnovers &amp; rehabs</span>
+        <h2 id="projects-h">Built around the whole project</h2>
+        <p class="pos-banner-lead"><strong>Rental turnovers:</strong> the paint, patching, flooring, repairs and punch list that get a vacant unit ready for the next tenant.</p>
+        <p class="pos-banner-lead"><strong>Property rehabs:</strong> renovation work between tenants or before a sale, scoped from a walkthrough so you know what is included before work starts.</p>
+        <div class="pos-banner-actions">
+          <a class="btn btn-accent btn-lg" href="/rental-turnovers">Rental turnovers</a>
+          <a class="btn btn-ghost btn-lg" href="/property-managers">For property managers</a>
+        </div>
+      </div>
+      <figure class="pos-banner-media">
+        <img src="/images/pos-tools.jpg" width="1000" height="760"
+             alt="Drill, hammer and supplies staged indoors" loading="lazy" decoding="async">
+      </figure>
+    </div>
+  </section>`;
+}
+
+// Who the work is for: three audience cards (reuses diff-card styles).
+function audienceCards() {
+  const items = [
+    { icon: 'home', t: 'Landlords', d: 'Get a unit ready for the next tenant without lining up separate trades for every item on the list.' },
+    { icon: 'clipboard', t: 'Investors', d: 'Rehab work on properties you plan to rent or sell, scoped and priced before anything starts.' },
+    { icon: 'shield', t: 'Property managers', d: 'A contractor for turns and rehabs across the properties you manage, with updates you can pass to owners.' },
+  ];
+  return `<section class="section diff-section" aria-labelledby="who-h">
+    <div class="container">
+      <div class="section-head center">
+        <span class="eyebrow">Who we work with</span>
+        <h2 id="who-h">For landlords, investors and property managers</h2>
+      </div>
+      <div class="diff-grid">${items
+        .map(
+          (i) => `<div class="diff-card">
+        ${icon(i.icon, 'icon icon-lg icon-accent')}
+        <h3>${i.t}</h3>
+        <p>${i.d}</p>
+      </div>`
+        )
+        .join('')}</div>
+    </div>
+  </section>`;
+}
+
 /* ───────────────────────── Shared sections ────────────────────────── */
 
 // The three-part promise — echoes the tagline.
 function differentiator() {
   const points = [
-    { icon: 'check', title: 'Done right', text: 'Code-compliant, quality repairs that pass inspection and last — no shortcuts.' },
-    { icon: 'broom', title: 'Done clean', text: 'We protect your floors and finishes and leave every space tidier than we found it.' },
-    { icon: 'clock', title: 'Done on time', text: 'We show up when we say we will and hit your closing and project deadlines.' },
+    { icon: 'check', title: 'Done right', text: 'Durable, code-compliant work that holds up from one tenant to the next. No shortcuts.' },
+    { icon: 'broom', title: 'Done clean', text: 'We protect floors and finishes and leave the unit ready to show.' },
+    { icon: 'clock', title: 'Done on time', text: 'We show up when we say we will and plan the work around your move-out, move-in or listing date.' },
   ];
   const cards = points
     .map(
@@ -181,7 +241,7 @@ function differentiator() {
   return `<section class="section diff-section" aria-labelledby="diff-h">
     <div class="container">
       <div class="section-head center">
-        <span class="eyebrow">Why neighbors call us</span>
+        <span class="eyebrow">Why owners call us</span>
         <h2 id="diff-h">Done right. Done clean. Done on time.</h2>
       </div>
       <div class="diff-grid">${cards}</div>
@@ -210,10 +270,10 @@ function trustRow() {
 // How it works — short handyman process.
 function processSteps() {
   const steps = [
-    { n: '01', t: 'Call or text us', d: 'Tell us what you need — send a few photos if it’s easier. We reply fast.' },
-    { n: '02', t: 'Free estimate', d: 'A clear, honest price with no surprises and no pressure.' },
-    { n: '03', t: 'We get to work', d: 'On time, clean, and code-compliant — done around your schedule and deadlines.' },
-    { n: '04', t: 'Done & spotless', d: 'We finish the job right and leave your home clean.' },
+    { n: '01', t: 'Send the property', d: 'Address, timing, and what needs doing. Photos or a walkthrough help.' },
+    { n: '02', t: 'Get a clear scope', d: 'An itemized estimate for the project, so you know the cost before work starts.' },
+    { n: '03', t: 'We do the work', d: 'Clean, code-compliant work, scheduled around your vacancy or listing date.' },
+    { n: '04', t: 'Ready to rent or list', d: 'We finish the punch list and leave the property clean.' },
   ];
   const items = steps
     .map(
@@ -228,7 +288,7 @@ function processSteps() {
     <div class="container">
       <div class="section-head center">
         <span class="eyebrow">How it works</span>
-        <h2 id="process-h">Simple, from first call to finished job</h2>
+        <h2 id="process-h">From walkthrough to finished unit</h2>
       </div>
       <ol class="steps">${items}</ol>
     </div>
@@ -243,7 +303,7 @@ function jsonLdScript(obj) {
 
 // The services we advertise, reused in schema descriptions.
 const SERVICE_SUMMARY =
-  'Handyman services, small renovations, and point-of-sale (POS) inspection violation repair — electrical, drywall, painting, tile, masonry, carpentry, and flooring.';
+  'Rental turnovers and property rehabs for landlords, investors, and property managers: painting, flooring, drywall, carpentry, tile, masonry, electrical fixtures, and punch lists.';
 
 function localBusinessSchema(extra = {}) {
   // Link the business entity to its profiles elsewhere (Google Business
@@ -342,11 +402,14 @@ module.exports = {
   smsFinePrint,
   smsConsentField,
   callButton,
+  textLink,
   estimateCta,
   ctaBand,
   serviceTiles,
   serviceDetail,
   posBanner,
+  projectsBanner,
+  audienceCards,
   differentiator,
   trustRow,
   processSteps,

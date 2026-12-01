@@ -1,6 +1,7 @@
 const { layout, site, esc } = require('../layout');
 const C = require('../components');
 const { locations } = require('../../data/locations');
+const R = require('../../data/reviews');
 
 /**
  * Rental property turnovers / make-readies page.
@@ -47,8 +48,8 @@ module.exports = function rentalTurnovers() {
   const steps = [
     { title: 'Send the unit', text: 'Address, move-out date, and a few photos or a walkthrough. Inspection report too, if the city has one.' },
     { title: 'Get a clear scope', text: 'An itemized estimate for the work, so you know the cost before anything starts.' },
-    { title: 'We turn it', text: 'One crew handles the paint, repairs, and punch list together, scheduled around your vacancy window.' },
-    { title: 'Ready to rent', text: 'You get a clean, rent-ready unit and photos of the finished work.' },
+    { title: 'We turn it', text: 'Paint, repairs, and punch list are handled as one project, scheduled around your vacancy window.' },
+    { title: 'Ready to rent', text: 'A clean, finished unit, ready to list and show.' },
   ];
 
   const faqs = [
@@ -65,8 +66,12 @@ module.exports = function rentalTurnovers() {
       a: 'It depends on the scope. A paint-and-patch turn is very different from new flooring and a bathroom refresh. Send us the move-out date and what needs doing, and we will give you a realistic timeline up front and schedule around it.',
     },
     {
+      q: 'Do you take on rehabs as well as turnovers?',
+      a: 'Yes. Between tenants or before a sale, we take on renovation work such as painting, flooring, drywall, tile, and finish carpentry. Send the scope or set up a walkthrough and we will tell you what we can take on and what it will cost.',
+    },
+    {
       q: 'Do I need to be there?',
-      a: 'No. Many owners and managers give us lockbox or key access, and we send photos and updates as the work gets done.',
+      a: 'No. Many owners and managers give us lockbox or key access, and we keep you updated as the work gets done.',
     },
     {
       q: 'Can you handle the city rental inspection too?',
@@ -139,7 +144,7 @@ module.exports = function rentalTurnovers() {
   <section class="page-hero">
     <div class="container">
       <span class="eyebrow">${C.icon('home', 'icon icon-sm')} Landlords, investors &amp; property managers</span>
-      <h1>Rental Turnovers That Get Units Rented Faster</h1>
+      <h1>Rental Turnovers &amp; Make-Readies</h1>
       <p class="lead">Every day a unit sits empty costs you rent. ${esc(site.name)} handles the full make-ready between tenants (paint, repairs, flooring, fixtures, and the punch list) for single-family rentals, duplexes, and apartments across ${esc(C.AREA_PHRASE)}.</p>
       <div class="hero-actions">
         ${C.callButton()}
@@ -163,8 +168,8 @@ module.exports = function rentalTurnovers() {
 
   <section class="section section-soft" aria-labelledby="rt-scope-h">
     <div class="container prose-wide">
-      <h2 id="rt-scope-h">One crew for the whole make-ready</h2>
-      <p>Most turnovers stall because the work is split between a painter, a flooring guy, an electrician, and whoever is free for the small stuff. We cover all of it, so there is one schedule, one invoice, and one person to call.</p>
+      <h2 id="rt-scope-h">The whole make-ready as one project</h2>
+      <p>Turnovers stall when the work is split between a painter, a flooring installer, an electrician, and whoever is free for the small stuff. We scope the make-ready as one project, so you have one point of contact instead of chasing separate trades.</p>
       <ul class="check-list check-list-2col">
         ${scope.map((s) => `<li>${C.icon('check', 'icon icon-sm icon-accent')}<span>${esc(s)}</span></li>`).join('')}
       </ul>
@@ -190,7 +195,8 @@ module.exports = function rentalTurnovers() {
         <h2 id="rt-faq-h">Common questions from landlords</h2>
       </div>
       <div class="faq-list">${faqHtml}</div>
-      <p class="mt-lg">Managing several properties? See our <a href="/property-managers">property manager services</a> for ongoing portfolio maintenance.</p>
+      ${R.byTopic('rental') ? `<div class="mt-lg">${C.reviewQuote(R.byTopic('rental'))}</div>` : ''}
+      <p class="mt-lg">Managing several properties? See our <a href="/property-managers">property manager services</a> for turns and rehabs across a portfolio.</p>
     </div>
   </section>
 
@@ -210,9 +216,9 @@ module.exports = function rentalTurnovers() {
   return {
     path: 'rental-turnovers.html',
     html: layout({
-      title: `Rental Property Turnovers & Make-Readies | ${site.name}`,
+      title: `Rental Turnovers & Make-Readies | ${site.name}`,
       description:
-        'Rental turnover and make-ready services for single-family homes, duplexes, and apartments in South Euclid, University Heights, Cleveland Heights, Beachwood and nearby. Paint, repairs, flooring, and punch lists. Licensed, insured & bonded.',
+        'Rental turnovers for single-family homes, duplexes and apartments in Cleveland Heights, University Heights, South Euclid, Beachwood and nearby. Paint, drywall, flooring, repairs and punch lists between tenants.',
       path: '/rental-turnovers',
       body,
       jsonLd,

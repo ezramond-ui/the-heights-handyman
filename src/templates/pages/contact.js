@@ -21,10 +21,11 @@ module.exports = function contact() {
   <section class="page-hero center">
     <div class="container">
       <span class="eyebrow">Contact us</span>
-      <h1>Call or text for a free estimate</h1>
-      <p class="lead">The fastest way to reach us is by phone. Call or text us — send a photo of the job or your inspection report and we’ll get right back to you.</p>
+      <h1>Request a Turnover or Rehab Estimate</h1>
+      <p class="lead">The fastest way to reach us is by phone. Call or text us with the property address, your timing, and what needs doing. Photos or an inspection report help, and we’ll get right back to you.</p>
       <div class="call-hero">
         <a class="btn btn-call btn-xl" href="tel:${site.phoneHref}">${C.icon('phone', 'icon')} ${esc(site.phone)}</a>
+        ${C.textLink()}
         <p class="call-hero-note">Call or text · ${esc(site.hours)}</p>
       </div>
     </div>
@@ -60,7 +61,8 @@ module.exports = function contact() {
             <label for="tier">What do you need?</label>
             <select id="tier" name="tier">
               <option value="">Not sure yet — help me decide</option>
-              <option value="POS / point of sale violation repair">POS / point of sale violation repair</option>
+              <option value="Rental turnover">Rental turnover</option>
+              <option value="Property rehab">Property rehab</option>
               <option value="Electrical">Electrical</option>
               <option value="Drywall">Drywall</option>
               <option value="Painting">Painting</option>
@@ -69,11 +71,12 @@ module.exports = function contact() {
               <option value="Carpentry">Carpentry</option>
               <option value="Flooring">Flooring</option>
               <option value="General handyman / small renovation">General handyman / small renovation</option>
+              <option value="POS / point of sale violation repair">POS / point of sale violation repair</option>
             </select>
           </div>
           <div class="field">
             <label for="message">Job details <span class="req">*</span></label>
-            <textarea id="message" name="message" rows="5" required placeholder="Tell us what needs doing. Selling your home? Mention your closing date and paste the violations from your inspection report."></textarea>
+            <textarea id="message" name="message" rows="5" required placeholder="Property address or area, number of units, move-out or listing date, and what needs doing."></textarea>
           </div>
           <!-- Honeypot anti-spam field: humans never see or fill this. -->
           <div class="hp" aria-hidden="true">
@@ -108,9 +111,9 @@ module.exports = function contact() {
   return {
     path: 'contact.html',
     html: layout({
-      title: `Contact | Free Handyman Estimate in the Heights | ${site.name}`,
+      title: `Contact | Turnover & Rehab Estimates | ${site.name}`,
       description:
-        'Call or text (216) 284-9433 for a free handyman estimate across South Euclid, University Heights, Cleveland Heights & Beachwood — including fast point of sale violation repairs. Licensed, insured & bonded.',
+        'Call or text (216) 284-9433 to request a rental turnover or property rehab estimate in Cleveland Heights, University Heights, South Euclid, Beachwood and nearby.',
       path: '/contact',
       body,
       jsonLd,

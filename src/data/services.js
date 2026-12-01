@@ -22,7 +22,7 @@ const categories = [
     id: 'painting',
     name: 'Painting',
     icon: 'roller',
-    blurb: 'Clean interior and exterior painting, touch-ups, and trim work.',
+    blurb: 'Interior and exterior painting: walls, ceilings, trim, and doors.',
   },
   {
     id: 'tile',
@@ -49,10 +49,11 @@ const categories = [
     blurb: 'Laminate, vinyl plank, hardwood repairs, and subfloor fixes.',
   },
   {
+    // id stays 'more' so existing /services#more links keep working.
     id: 'more',
-    name: '& More',
+    name: 'Punch Lists',
     icon: 'wrench',
-    blurb: 'General handyman repairs and small renovation projects around the home.',
+    blurb: 'The finishing items that close out a turnover or rehab so the unit is ready to rent or list.',
   },
 ];
 

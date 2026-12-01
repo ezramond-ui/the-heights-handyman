@@ -72,7 +72,12 @@ module.exports = {
 
   // Primary call-to-action copy reused across the site. A free estimate is
   // the low-commitment ask; calling/texting is the most prominent action.
-  primaryCta: { label: 'Get a Free Estimate', href: '/contact' },
+  // `shortLabel` is used where space is tight (header button, mobile bar).
+  primaryCta: {
+    label: 'Request a Turnover or Rehab Estimate',
+    shortLabel: 'Request an Estimate',
+    href: '/contact',
+  },
   secondaryCta: { label: 'View services', href: '/services' },
 
   // Reassurance microcopy shown beneath primary CTAs sitewide.
